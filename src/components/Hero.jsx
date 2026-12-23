@@ -1,10 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
-import { Code, Download, ArrowRight, Trophy, Sparkles, Terminal, Cpu, CheckCircle2, Zap } from "lucide-react";
+import { Download, ArrowRight, Sparkles, Terminal, Github, Linkedin, Copy, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Hero = () => {
+    const [copied, setCopied] = useState(false);
+
+    const handleCopyEmail = () => {
+        navigator.clipboard.writeText("priyajain7988@gmail.com");
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+    };
+
     const cpStats = [
         { label: "LeetCode Solved", value: "1198+", link: "/coding", badge: "Max Rating 1723" },
         { label: "CodeChef Peak", value: "1479", link: "/coding", badge: "2★ • 1015+ Solved" },
@@ -13,7 +21,7 @@ const Hero = () => {
     ];
 
     const techBadges = [
-        "MERN Stack", "C++ DSA", "Python ML", "SQL Systems", "Rest APIs"
+        "C++ & DSA", "Python & RAG", "MERN Stack", "PostgreSQL", "Vector DB"
     ];
 
     return (
@@ -58,7 +66,7 @@ const Hero = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.1 }}
                         >
-                            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400">Priya Jain</span> 👋
+                            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Priya Jain</span>
                         </motion.h1>
 
                         {/* Animated Typewriter Subtitle */}
@@ -104,9 +112,8 @@ const Hero = () => {
                             {techBadges.map((badge, idx) => (
                                 <span 
                                     key={idx} 
-                                    className="px-3 py-1 bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-semibold rounded-lg flex items-center gap-1.5"
+                                    className="px-3 py-1 bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-medium rounded-lg"
                                 >
-                                    <Zap size={12} className="text-blue-400" />
                                     {badge}
                                 </span>
                             ))}
@@ -114,35 +121,60 @@ const Hero = () => {
 
                         {/* Action CTA Buttons */}
                         <motion.div 
-                            className="flex flex-wrap items-center gap-4 mb-10"
+                            className="flex flex-wrap items-center gap-3 mb-10"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.4 }}
                         >
                             <a
                                 href="https://drive.google.com/file/d/1QJbRnitM9hmolLD3mJ5wyK9YSY9xxqWr/view?usp=drive_link"
-                                download="Priya_Jain_Resume.pdf"
-                                className="flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-blue-500/25 hover:-translate-y-0.5"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-blue-500/20 hover:-translate-y-0.5"
                             >
                                 <Download size={18} />
                                 <span>Download Resume</span>
                             </a>
 
                             <Link 
-                                to="/coding"
-                                className="flex items-center gap-2.5 px-6 py-3.5 bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 hover:border-blue-500/50 text-zinc-200 hover:text-white font-semibold rounded-xl transition-all duration-300 hover:-translate-y-0.5"
-                            >
-                                <Trophy size={18} className="text-amber-400" />
-                                <span>Coding Profiles</span>
-                            </Link>
-
-                            <Link 
                                 to="/projects"
-                                className="flex items-center gap-2.5 px-6 py-3.5 bg-zinc-900/60 border border-zinc-800 hover:bg-zinc-800 text-zinc-400 hover:text-white font-semibold rounded-xl transition-all duration-300"
+                                className="flex items-center gap-2 px-5 py-3.5 bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 hover:border-blue-500/50 text-zinc-200 hover:text-white font-semibold rounded-xl transition-all duration-300 hover:-translate-y-0.5"
                             >
-                                <span>Projects</span>
+                                <span>View Projects</span>
                                 <ArrowRight size={16} />
                             </Link>
+
+                            <div className="flex items-center gap-2">
+                                <a
+                                    href="https://github.com/PJain7988"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub"
+                                    title="GitHub"
+                                    className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/50 flex items-center justify-center text-zinc-300 hover:text-white transition-all"
+                                >
+                                    <Github size={18} />
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/in/priya72062/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="LinkedIn"
+                                    title="LinkedIn"
+                                    className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/50 flex items-center justify-center text-zinc-300 hover:text-white transition-all"
+                                >
+                                    <Linkedin size={18} />
+                                </a>
+                                <button
+                                    onClick={handleCopyEmail}
+                                    aria-label="Copy Email"
+                                    title={copied ? "Copied!" : "Copy email: priyajain7988@gmail.com"}
+                                    className="h-11 px-3.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-all"
+                                >
+                                    {copied ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
+                                    <span>{copied ? "Copied!" : "Email"}</span>
+                                </button>
+                            </div>
                         </motion.div>
 
                         {/* CP Stats Overview Bar */}
@@ -180,8 +212,8 @@ const Hero = () => {
                             transition={{ duration: 0.8, delay: 0.3 }}
                             className="relative w-full max-w-[440px]"
                         >
-                            {/* Glowing halo frame */}
-                            <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 rounded-[40px] blur-lg opacity-40 animate-pulse"></div>
+                            {/* Subtle border glow frame */}
+                            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/30 via-cyan-500/25 to-emerald-500/20 rounded-[38px] blur-md opacity-60"></div>
 
                             {/* Image container */}
                             <figure className="relative w-full bg-zinc-900 border border-zinc-800 rounded-[36px] overflow-hidden shadow-2xl">

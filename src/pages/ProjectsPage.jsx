@@ -12,25 +12,30 @@ const projects = [
     projectLink: 'https://charact-ai-campus-os.vercel.app/',
     githubLink: 'https://github.com/PJain7988/Campus_Copilot_AI',
     description: 'Built a RAG university assistant over 100+ documents with source-grounded, cited answers, a 3-agent workflow (retrieval, generation, verification), and a 100+ query evaluation set.',
+    impact: '100+ docs indexed · 3-agent pipeline · 100+ query eval set',
     badge: 'Recent'
   },
   {
     category: "fullstack",
-    imgSrc: '/images/kimi-chat.png',
+    imgSrc: '/images/kimi-chat.jpg',
     title: 'KimiChat - Real-Time Chat App',
     tags: ['MERN', 'Socket.IO', 'OAuth', 'JWT', 'TailwindCSS'],
     projectLink: 'https://kimi-chat-app.vercel.app/',
     githubLink: 'https://github.com/PJain7988/KimiChat_App',
-    description: 'Engineered a real-time social platform with 5+ features (messaging, AI chat, media sharing) for 100+ concurrent connections, secured with Google OAuth, JWT, bcrypt, and RBAC.'
+    description: 'Engineered a real-time social platform with 5+ features (messaging, AI chat, media sharing) for 100+ concurrent connections, secured with Google OAuth, JWT, bcrypt, and RBAC.',
+    impact: '5+ core features · 100+ concurrent connections · OAuth + RBAC',
+    badge: 'Featured'
   },
   {
     category: "fullstack",
-    imgSrc: '/images/career-karma.png',
+    imgSrc: '/images/career-karma.jpg',
     title: 'CareerKarma - Modern Job Portal',
     tags: ['MERN Stack', 'NLP', 'Redux', 'REST API'],
     projectLink: 'https://career-karma-job-portal.vercel.app/',
     githubLink: 'https://github.com/PJain7988/CareerKarma_Job_Portal',
-    description: 'Built an AI job portal with an NLP matching engine and Career/HR chatbots (+30% relevance), plus an AI resume analyzer reaching 80% adoption from 25+ students\' feedback.'
+    description: 'Built an AI job portal with an NLP matching engine and Career/HR chatbots (+30% relevance), plus an AI resume analyzer reaching 80% adoption from 25+ students\' feedback.',
+    impact: '+30% match relevance · 80% adoption (25+ student testers)',
+    badge: 'Featured'
   },
   {
     category: "ecommerce",
@@ -171,6 +176,7 @@ const ProjectsPage = () => {
                   projectLink={project.projectLink}
                   githubLink={project.githubLink}
                   description={project.description}
+                  impact={project.impact}
                   badge={project.badge}
                 />
               </motion.div>

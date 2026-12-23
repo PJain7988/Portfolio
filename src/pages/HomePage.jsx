@@ -8,16 +8,18 @@ import Review from "../components/Review";
 import Contact from "../components/Contact";
 import Education from "../components/Education";
 import Internship from "../components/Internship";
+import Leadership from "../components/Leadership";
 
 const HomePage = () => {
     return (
         <main className="min-h-screen">
             <Hero />
             <About />
-            <CodingAchievements />
             <Project />
+            <CodingAchievements />
             <Skill />
             <Internship />
+            <Leadership />
             <Education />
             <Review />
             <Contact />

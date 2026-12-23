@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, Sparkles } from 'lucide-react';
 
 const ProjectCard = ({
-    imgSrc, title, tags, projectLink, githubLink, description = '', badge = '', classes = '' }) => {
+    imgSrc, title, tags, projectLink, githubLink, description = '', badge = '', impact = '', classes = '' }) => {
         return (
             <motion.div 
                 whileHover={{ y: -6, scale: 1.02 }}
@@ -49,6 +49,12 @@ const ProjectCard = ({
                             <p className="text-zinc-400 text-xs leading-relaxed mb-3 line-clamp-2">
                                 {description}
                             </p>
+                        )}
+
+                        {impact && (
+                            <div className="mb-3 px-2.5 py-1.5 rounded-lg bg-cyan-500/5 border border-cyan-500/20 text-[11px] font-mono text-cyan-300/90">
+                                {impact}
+                            </div>
                         )}
                         
                         <div className="flex flex-wrap items-center gap-2">
@@ -103,6 +109,7 @@ ProjectCard.propTypes = {
     githubLink: PropTypes.string,
     description: PropTypes.string,
     badge: PropTypes.string,
+    impact: PropTypes.string,
     classes: PropTypes.string
 }
 
