@@ -18,9 +18,9 @@ const Footer = () => {
     ];
 
     const cpProfiles = [
-        { label: 'Codeforces (Jain_Priya)', url: 'https://codeforces.com/profile/Jain_Priya' },
-        { label: 'CodeChef (priya_jain_01)', url: 'https://www.codechef.com/users/priya_jain_01' },
-        { label: 'LeetCode (Student_GU)', url: 'https://leetcode.com/u/Student_GU/' },
+        { label: 'Codeforces — Specialist (1460)', url: 'https://codeforces.com/profile/Jain_Priya' },
+        { label: 'CodeChef — 2★ Peak (1479)', url: 'https://www.codechef.com/users/priya_jain_01' },
+        { label: 'LeetCode — Max 1723 (1198+)', url: 'https://leetcode.com/u/Student_GU/' },
         { label: 'GeeksforGeeks', url: 'https://www.geeksforgeeks.org/user/user_96fineo2gqw/' },
         { label: 'HackerRank (5★ C++)', url: 'https://www.hackerrank.com/profile/2301301053_priya' }
     ];

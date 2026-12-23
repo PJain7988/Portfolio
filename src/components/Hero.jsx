@@ -6,9 +6,9 @@ import { Link } from "react-router-dom";
 
 const Hero = () => {
     const cpStats = [
-        { label: "LeetCode Solved", value: "1000+", link: "/coding", badge: "Rating 1551" },
-        { label: "CodeChef Rating", value: "1360", link: "/coding", badge: "1★ Diamond" },
-        { label: "Codeforces Rating", value: "922", link: "/coding", badge: "Rank Newbie" },
+        { label: "LeetCode Solved", value: "1198+", link: "/coding", badge: "Max Rating 1723" },
+        { label: "CodeChef Peak", value: "1479", link: "/coding", badge: "2★ • 1015+ Solved" },
+        { label: "Codeforces Peak", value: "1460", link: "/coding", badge: "Max Specialist" },
         { label: "HackerRank Badge", value: "5★ C++", link: "/coding", badge: "Gold Verified" }
     ];
 
@@ -72,7 +72,7 @@ const Hero = () => {
                                 words={[
                                     "Software Development Engineer (SDE)",
                                     "Full-Stack Web Developer (MERN)",
-                                    "Competitive Programmer (1000+ Solved)",
+                                    "Competitive Programmer (2300+ Solved)",
                                     "AI & ML Specialist"
                                 ]}
                                 loop={true}
@@ -120,7 +120,7 @@ const Hero = () => {
                             transition={{ duration: 0.6, delay: 0.4 }}
                         >
                             <a
-                                href="/images/Priya_Jain.pdf"
+                                href="https://drive.google.com/file/d/1QJbRnitM9hmolLD3mJ5wyK9YSY9xxqWr/view?usp=drive_link"
                                 download="Priya_Jain_Resume.pdf"
                                 className="flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-blue-500/25 hover:-translate-y-0.5"
                             >
@@ -207,7 +207,7 @@ const Hero = () => {
                                 </div>
                             </motion.div>
 
-                            {/* Floating Card 2: 1000+ Problems */}
+                            {/* Floating Card 2: 2300+ Problems */}
                             <motion.div 
                                 animate={{ y: [0, 8, 0] }}
                                 transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
@@ -217,8 +217,8 @@ const Hero = () => {
                                     <Sparkles size={22} />
                                 </div>
                                 <div>
-                                    <div className="text-xs text-zinc-400 font-medium">DSA Problems</div>
-                                    <div className="text-sm font-bold text-white">1000+ Solved</div>
+                                    <div className="text-xs text-zinc-400 font-medium">DSA & CP Problems</div>
+                                    <div className="text-sm font-bold text-white">2300+ Solved</div>
                                 </div>
                             </motion.div>
                         </motion.div>

@@ -5,6 +5,16 @@ import { Code, ExternalLink, Github, Filter, Sparkles } from "lucide-react";
 
 const projects = [
   {
+    category: "ai",
+    imgSrc: '/images/campus-copilot.jpg',
+    title: 'CampusCopilot AI - RAG Assistant',
+    tags: ['Python', 'Gemini', 'Google ADK', 'React', 'PostgreSQL', 'Vector DB'],
+    projectLink: 'https://charact-ai-campus-os.vercel.app/',
+    githubLink: 'https://github.com/PJain7988/Campus_Copilot_AI',
+    description: 'Built a RAG university assistant over 100+ documents with source-grounded, cited answers, a 3-agent workflow (retrieval, generation, verification), and a 100+ query evaluation set.',
+    badge: 'Recent'
+  },
+  {
     category: "fullstack",
     imgSrc: '/images/kimi-chat.png',
     title: 'KimiChat - Real-Time Chat App',
@@ -160,6 +170,8 @@ const ProjectsPage = () => {
                   tags={project.tags}
                   projectLink={project.projectLink}
                   githubLink={project.githubLink}
+                  description={project.description}
+                  badge={project.badge}
                 />
               </motion.div>
             ))}

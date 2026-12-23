@@ -50,7 +50,7 @@ const AboutPage = () => {
                         </div>
                         <h3 className="text-xl font-bold text-white mb-3">Competitive Programming</h3>
                         <p className="text-zinc-400 text-sm leading-relaxed">
-                            1000+ problems solved on LeetCode (1551 rating), rated on Codeforces (922 Newbie) and CodeChef (1360 rating, 1★ Diamond League).
+                            1198+ problems solved on LeetCode (1723 max rating, 1551 current), Codeforces Specialist (1460 max rating, 1396 current), and CodeChef (1479 max rating, 1015+ solved, 1691 DSA max).
                         </p>
                     </div>
 

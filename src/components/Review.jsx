@@ -22,10 +22,10 @@ const reviews = [
   },
   {
     content:
-      '1000+ LeetCode problems solved across dynamic programming, trees, and graphs. Exceptional algorithmic problem-solving accuracy.',
+      '1198+ LeetCode problems solved across dynamic programming, trees, and graphs. Exceptional algorithmic problem-solving accuracy.',
     name: 'LeetCode CP Benchmark',
     imgSrc: '/images/leetcodeprofile.jpg',
-    company: 'LeetCode (Rating 1551)',
+    company: 'LeetCode (Max 1723 | Cur 1551)',
     rating: 5,
   },
   {

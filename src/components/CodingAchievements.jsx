@@ -6,18 +6,38 @@ export default function CodingAchievements() {
   const [activeTab, setActiveTab] = useState("all");
   const [isSyncing, setIsSyncing] = useState(false);
 
-  // Fast Instant Initial State (No reload lag)
+  // Fast Instant Initial State (Verified from live profiles)
   const [liveStats, setLiveStats] = useState({
-    codeforces: { rating: 922, rank: "Newbie", solved: "100+ Solved" },
-    leetcode: { rating: 1551, rank: "Top 32% Globally", solved: "1000+ Solved" },
-    codechef: { rating: 1360, rank: "1★ (Diamond League)", solved: "255+ Solved" }
+    codeforces: {
+      rating: 1396,
+      rank: "Pupil",
+      maxRating: 1460,
+      maxRank: "Specialist",
+      solved: "97+ Solved"
+    },
+    leetcode: {
+      rating: 1551,
+      maxRating: 1723,
+      rank: "Top 32.8% Globally",
+      solved: "1198+ Solved"
+    },
+    codechef: {
+      rating: 1396,
+      maxRating: 1479,
+      dsaRating: 1691,
+      rank: "2★ Peak",
+      solved: "1015+ Solved"
+    }
   });
+
+  const capitalize = (str) =>
+    str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
 
   // Fast Non-Blocking Background API Fetch
   const fetchLiveCodingStats = async () => {
     setIsSyncing(true);
     try {
-      // Non-blocking fetch Codeforces API
+      // Non-blocking fetch Codeforces user info (current & max rating/rank)
       const cfRes = await fetch("https://codeforces.com/api/user.info?handles=Jain_Priya");
       if (cfRes.ok) {
         const cfData = await cfRes.json();
@@ -27,10 +47,35 @@ export default function CodingAchievements() {
             ...prev,
             codeforces: {
               ...prev.codeforces,
-              rating: user.rating || 922,
-              rank: user.rank ? user.rank.charAt(0).toUpperCase() + user.rank.slice(1) : "Newbie"
+              rating: user.rating || prev.codeforces.rating,
+              rank: user.rank ? capitalize(user.rank) : prev.codeforces.rank,
+              maxRating: user.maxRating || prev.codeforces.maxRating,
+              maxRank: user.maxRank ? capitalize(user.maxRank) : prev.codeforces.maxRank
             }
           }));
+        }
+      }
+
+      // Non-blocking fetch Codeforces unique solved problems
+      const cfStatusRes = await fetch("https://codeforces.com/api/user.status?handle=Jain_Priya");
+      if (cfStatusRes.ok) {
+        const cfStatusData = await cfStatusRes.json();
+        if (cfStatusData.status === "OK" && Array.isArray(cfStatusData.result)) {
+          const uniqueSolved = new Set();
+          for (const sub of cfStatusData.result) {
+            if (sub.verdict === "OK" && sub.problem) {
+              uniqueSolved.add(`${sub.problem.contestId}-${sub.problem.index}-${sub.problem.name}`);
+            }
+          }
+          if (uniqueSolved.size > 0) {
+            setLiveStats((prev) => ({
+              ...prev,
+              codeforces: {
+                ...prev.codeforces,
+                solved: `${uniqueSolved.size}+ Solved`
+              }
+            }));
+          }
         }
       }
 
@@ -49,7 +94,7 @@ export default function CodingAchievements() {
         }
       }
     } catch (err) {
-      // Silent catch to prevent UI delay
+      // Silent catch to preserve verified initial state
     } finally {
       setIsSyncing(false);
     }
@@ -72,7 +117,9 @@ export default function CodingAchievements() {
           <span className="text-white font-extrabold text-2xl tracking-wider uppercase font-mono">
             CODE<span className="text-blue-400">FORCES</span>
           </span>
-          <span className="text-xs text-red-400 font-mono mt-1">@Jain_Priya • Rating {item.rating}</span>
+          <span className="text-xs text-cyan-400 font-mono mt-1">
+            @Jain_Priya • Max {item.maxRating} ({liveStats.codeforces.maxRank})
+          </span>
         </div>
       );
     }
@@ -86,7 +133,9 @@ export default function CodingAchievements() {
           <span className="text-white font-extrabold text-2xl tracking-wider uppercase font-mono">
             CODE<span className="text-amber-400">CHEF</span>
           </span>
-          <span className="text-xs text-amber-400 font-mono mt-1">@priya_jain_01 • 1★ Diamond League</span>
+          <span className="text-xs text-amber-400 font-mono mt-1">
+            @priya_jain_01 • Max {item.maxRating} (2★ Peak)
+          </span>
         </div>
       );
     }
@@ -100,7 +149,9 @@ export default function CodingAchievements() {
           <span className="text-white font-extrabold text-2xl tracking-wider uppercase font-mono">
             LEET<span className="text-yellow-400">CODE</span>
           </span>
-          <span className="text-xs text-yellow-400 font-mono mt-1">@Student_GU • 1000+ Solved</span>
+          <span className="text-xs text-yellow-400 font-mono mt-1">
+            @Student_GU • Max {item.maxRating} • {item.solved}
+          </span>
         </div>
       );
     }
@@ -121,51 +172,66 @@ export default function CodingAchievements() {
       type: "cp",
       name: "Codeforces",
       handle: "Jain_Priya",
-      rank: liveStats.codeforces.rank,
+      rank: `${liveStats.codeforces.maxRank} • ${liveStats.codeforces.maxRating}`,
       rating: liveStats.codeforces.rating,
-      maxRating: liveStats.codeforces.rating,
+      maxRating: liveStats.codeforces.maxRating,
       solved: liveStats.codeforces.solved,
-      badgeColor: "from-red-500/20 via-orange-500/10 to-transparent",
-      borderColor: "border-red-500/40 hover:border-red-500",
-      tagColor: "bg-red-500/10 text-red-400 border-red-500/20",
-      accentBg: "bg-red-500",
+      badgeColor: "from-cyan-500/20 via-blue-500/10 to-transparent",
+      borderColor: "border-cyan-500/40 hover:border-cyan-400",
+      tagColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+      accentBg: "bg-cyan-400",
       verifyLink: "https://codeforces.com/profile/Jain_Priya",
-      description: `Official Codeforces Profile for Jain_Priya. Rating: ${liveStats.codeforces.rating} (${liveStats.codeforces.rank}).`,
-      tags: [`Rating: ${liveStats.codeforces.rating}`, `Rank: ${liveStats.codeforces.rank}`, liveStats.codeforces.solved, "Handle: Jain_Priya"]
+      description: `Official Codeforces Profile for Jain_Priya. Highest Rating: ${liveStats.codeforces.maxRating} (${liveStats.codeforces.maxRank}) | Current: ${liveStats.codeforces.rating} (${liveStats.codeforces.rank}).`,
+      tags: [
+        `Max: ${liveStats.codeforces.maxRating} (${liveStats.codeforces.maxRank})`,
+        `Current: ${liveStats.codeforces.rating} (${liveStats.codeforces.rank})`,
+        liveStats.codeforces.solved,
+        "Handle: Jain_Priya"
+      ]
     },
     {
       id: "codechef",
       type: "cp",
       name: "CodeChef",
       handle: "priya_jain_01",
-      rank: liveStats.codechef.rank,
+      rank: `${liveStats.codechef.rank} • ${liveStats.codechef.maxRating}`,
       rating: liveStats.codechef.rating,
-      maxRating: 1360,
+      maxRating: liveStats.codechef.maxRating,
       solved: liveStats.codechef.solved,
       badgeColor: "from-amber-600/20 via-amber-500/10 to-transparent",
       borderColor: "border-amber-500/40 hover:border-amber-500",
       tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-      accentBg: "bg-amber-600",
+      accentBg: "bg-amber-500",
       verifyLink: "https://www.codechef.com/users/priya_jain_01",
-      description: `Official CodeChef Profile for priya_jain_01. Rating: ${liveStats.codechef.rating} (DSA Rating: 1628, 1★ Diamond League).`,
-      tags: [`Rating: ${liveStats.codechef.rating}`, "DSA Rating: 1628", liveStats.codechef.solved, "Diamond League"]
+      description: `Official CodeChef Profile for priya_jain_01. Highest Rating: ${liveStats.codechef.maxRating} (2★) | Current: ${liveStats.codechef.rating} | DSA Max: ${liveStats.codechef.dsaRating} • ${liveStats.codechef.solved}.`,
+      tags: [
+        `Max: ${liveStats.codechef.maxRating} (2★)`,
+        `Current: ${liveStats.codechef.rating}`,
+        `DSA Max: ${liveStats.codechef.dsaRating}`,
+        liveStats.codechef.solved
+      ]
     },
     {
       id: "leetcode",
       type: "cp",
       name: "LeetCode",
       handle: "Student_GU",
-      rank: liveStats.leetcode.rank,
+      rank: `Max • ${liveStats.leetcode.maxRating}`,
       rating: liveStats.leetcode.rating,
-      maxRating: 1551,
+      maxRating: liveStats.leetcode.maxRating,
       solved: liveStats.leetcode.solved,
       badgeColor: "from-yellow-500/20 via-orange-500/10 to-transparent",
       borderColor: "border-yellow-500/40 hover:border-yellow-500",
       tagColor: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
       accentBg: "bg-yellow-500",
       verifyLink: "https://leetcode.com/u/Student_GU/",
-      description: `Official LeetCode Profile for Student_GU. ${liveStats.leetcode.solved} DSA problems. Rating 1551.`,
-      tags: [liveStats.leetcode.solved, "Max Rating: 1551", "Top 32% Global", "DSA Specialist"]
+      description: `Official LeetCode Profile for Student_GU. ${liveStats.leetcode.solved} DSA problems (366 Easy, 632 Med, 200 Hard). Highest Rating: ${liveStats.leetcode.maxRating} | Current: ${liveStats.leetcode.rating}.`,
+      tags: [
+        liveStats.leetcode.solved,
+        `Max Rating: ${liveStats.leetcode.maxRating}`,
+        `Current: ${liveStats.leetcode.rating}`,
+        liveStats.leetcode.rank
+      ]
     },
     {
       id: "gfg",

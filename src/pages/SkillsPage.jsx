@@ -45,7 +45,7 @@ const skillCategories = [
     title: "Core Computer Science",
     icon: <Database className="text-amber-400" size={20} />,
     items: [
-      { imgSrc: '/images/dsa.png', label: 'Data Structures & Algorithms', desc: '1000+ LeetCode Problems Solved' },
+      { imgSrc: '/images/dsa.png', label: 'Data Structures & Algorithms', desc: '1198+ LeetCode Problems Solved' },
       { imgSrc: '/images/cs-icon.svg', label: 'OOPs', desc: 'Inheritance, Polymorphism & Abstraction' },
       { imgSrc: '/images/cs-icon.svg', label: 'Operating Systems', desc: 'Process Control & Memory Sync' },
       { imgSrc: '/images/cs-icon.svg', label: 'DBMS', desc: 'Relational Schemas & Normalization' },

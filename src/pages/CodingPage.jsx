@@ -36,20 +36,20 @@ const CodingPage = () => {
         >
           <div className="p-4 bg-zinc-950/70 border border-zinc-800/70 rounded-2xl text-center">
             <div className="text-sm text-zinc-400 font-medium mb-1">LeetCode Solved</div>
-            <div className="text-2xl md:text-3xl font-black text-amber-400">1000+</div>
-            <div className="text-xs text-zinc-400 mt-1">Rating: 1551 (Top 32%)</div>
+            <div className="text-2xl md:text-3xl font-black text-amber-400">1198+</div>
+            <div className="text-xs text-zinc-400 mt-1">Max: 1723 (Cur: 1551)</div>
           </div>
 
           <div className="p-4 bg-zinc-950/70 border border-zinc-800/70 rounded-2xl text-center">
-            <div className="text-sm text-zinc-400 font-medium mb-1">CodeChef Rating</div>
-            <div className="text-2xl md:text-3xl font-black text-amber-500">1360</div>
-            <div className="text-xs text-zinc-400 mt-1">1★ (Diamond League)</div>
+            <div className="text-sm text-zinc-400 font-medium mb-1">CodeChef Peak</div>
+            <div className="text-2xl md:text-3xl font-black text-amber-500">1479</div>
+            <div className="text-xs text-zinc-400 mt-1">2★ • 1015+ Solved</div>
           </div>
 
           <div className="p-4 bg-zinc-950/70 border border-zinc-800/70 rounded-2xl text-center">
-            <div className="text-sm text-zinc-400 font-medium mb-1">Codeforces Rating</div>
-            <div className="text-2xl md:text-3xl font-black text-red-400">922</div>
-            <div className="text-xs text-zinc-400 mt-1">Rank: Newbie</div>
+            <div className="text-sm text-zinc-400 font-medium mb-1">Codeforces Peak</div>
+            <div className="text-2xl md:text-3xl font-black text-cyan-400">1460</div>
+            <div className="text-xs text-zinc-400 mt-1">Max: Specialist (Cur: 1396)</div>
           </div>
 
           <div className="p-4 bg-zinc-950/70 border border-zinc-800/70 rounded-2xl text-center">

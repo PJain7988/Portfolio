@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, Sparkles } from 'lucide-react';
 
 const ProjectCard = ({
-    imgSrc, title, tags, projectLink, githubLink, classes = '' }) => {
+    imgSrc, title, tags, projectLink, githubLink, description = '', badge = '', classes = '' }) => {
         return (
             <motion.div 
                 whileHover={{ y: -6, scale: 1.02 }}
@@ -24,6 +24,11 @@ const ProjectCard = ({
                                 loading='lazy' 
                             />
                         </figure>
+                        {badge && (
+                            <span className="absolute top-3 left-3 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[11px] font-bold uppercase tracking-wider rounded-full shadow-lg z-10">
+                                {badge}
+                            </span>
+                        )}
                         <div className="absolute inset-0 bg-zinc-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="px-4 py-2 bg-blue-600/90 backdrop-blur-md text-white text-xs font-bold rounded-full shadow-lg flex items-center gap-1.5">
                                 <Sparkles size={14} />
@@ -38,6 +43,12 @@ const ProjectCard = ({
                                 {title}
                             </h3>
                         </a>
+
+                        {description && (
+                            <p className="text-zinc-400 text-xs leading-relaxed mb-3 line-clamp-2">
+                                {description}
+                            </p>
+                        )}
                         
                         <div className="flex flex-wrap items-center gap-2">
                             {tags.map((label, key) => (
@@ -89,6 +100,8 @@ ProjectCard.propTypes = {
     tags: PropTypes.array.isRequired,
     projectLink: PropTypes.string,
     githubLink: PropTypes.string,
+    description: PropTypes.string,
+    badge: PropTypes.string,
     classes: PropTypes.string
 }
 

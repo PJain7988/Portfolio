@@ -3,6 +3,15 @@ import ProjectCard from './ProjectCard';
 
 const projects = [
   {
+    imgSrc: '/images/campus-copilot.jpg',
+    title: 'CampusCopilot AI - RAG Assistant',
+    tags: ['Python', 'Gemini', 'Google ADK', 'React', 'PostgreSQL', 'Vector DB'],
+    projectLink: 'https://charact-ai-campus-os.vercel.app/',
+    githubLink: 'https://github.com/PJain7988/Campus_Copilot_AI',
+    description: 'RAG university assistant over 100+ documents with source-grounded, cited answers and a 3-agent workflow (retrieval, generation, verification).',
+    badge: 'Recent'
+  },
+  {
     imgSrc: '/images/kimi-chat.png',
     title: 'KimiChat - A Chat App',
     tags: ['React', 'NodeJS', 'Socket.io', 'TailwindCSS'],
@@ -77,7 +86,7 @@ const Project = () => {
           My portfolio highlights
         </h2>
         <div className="grid gap-x-4 gap-y-5 grid-cols-[repeat(auto-fill,_minmax(280px,1fr))]">
-          {projects.map(({ imgSrc, title, tags, projectLink, githubLink }, key) => (
+          {projects.map(({ imgSrc, title, tags, projectLink, githubLink, description, badge }, key) => (
             <ProjectCard
               key={key}
               imgSrc={imgSrc}
@@ -85,6 +94,8 @@ const Project = () => {
               tags={tags}
               projectLink={projectLink}
               githubLink={githubLink}
+              description={description}
+              badge={badge}
               classes="reveal-up"
             />
           )
