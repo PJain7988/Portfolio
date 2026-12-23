@@ -25,7 +25,8 @@ const ProjectCard = ({
                             />
                         </figure>
                         {badge && (
-                            <span className="absolute top-3 left-3 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[11px] font-bold uppercase tracking-wider rounded-full shadow-lg z-10">
+                            <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-zinc-950/80 backdrop-blur-md border border-cyan-400/40 text-cyan-300 text-[10px] font-semibold uppercase tracking-wider rounded-full shadow-sm z-10 flex items-center gap-1.5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
                                 {badge}
                             </span>
                         )}
