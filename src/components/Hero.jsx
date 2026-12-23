@@ -47,7 +47,7 @@ const Hero = () => {
                                 <span className="relative w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.9)]">
                                     <span className="absolute inset-0 w-full h-full rounded-full bg-emerald-400 animate-ping opacity-75"></span>
                                 </span>
-                                Available for SDE & Software Engineering Roles
+                                Available for 6-Month Internship (Apr 2027) & SDE Roles
                             </div>
                         </motion.div>
 
@@ -91,7 +91,7 @@ const Hero = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.3 }}
                         >
-                            Computer Science Engineer specialized in building scalable web architectures and solving algorithmic problems. Rated on Codeforces, CodeChef, and LeetCode.
+                            Final-year B.Tech CSE student (May 2027) specializing in real-time systems, RAG, and secure multi-tier web design. Two internships (ML, full-stack) and peak-rated across Codeforces (Specialist), CodeChef (2★), and LeetCode.
                         </motion.p>
 
                         {/* Tech Stack Pills */}

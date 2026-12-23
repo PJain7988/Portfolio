@@ -156,6 +156,20 @@ export default function CodingAchievements() {
       );
     }
 
+    if (item.id === "aws-apac") {
+      return (
+        <div className="flex flex-col items-center justify-center p-6 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center mb-3 shadow-inner">
+            <Award size={28} className="text-orange-400" />
+          </div>
+          <span className="text-white font-extrabold text-2xl tracking-wider uppercase font-mono">
+            AWS <span className="text-orange-400">APAC</span>
+          </span>
+          <span className="text-xs text-orange-400 font-mono mt-1">Solutions Architecture</span>
+        </div>
+      );
+    }
+
     return (
       <img
         src={item.logo}
@@ -358,6 +372,23 @@ export default function CodingAchievements() {
       logo: "/images/flipkart-runway.jpg",
       description: "Participated in Flipkart Runway Season 5 engineering assessment challenge.",
       tags: ["Flipkart Runway", "DSA & SQL", "Engineering Track"]
+    },
+    {
+      id: "aws-apac",
+      type: "cert",
+      name: "AWS APAC Solutions Architecture",
+      handle: "Virtual Experience Program",
+      rank: "Architecture Program",
+      rating: "Completed",
+      maxRating: "Completed",
+      solved: "Cloud Architecture",
+      badgeColor: "from-orange-500/20 via-amber-500/10 to-transparent",
+      borderColor: "border-orange-500/40 hover:border-orange-400",
+      tagColor: "bg-orange-500/10 text-orange-400 border-orange-500/20",
+      accentBg: "bg-orange-400",
+      verifyLink: "https://www.linkedin.com/in/priya72062/",
+      description: "Completed the AWS APAC Solutions Architecture Virtual Experience Program focusing on scalable, resilient cloud architecture design.",
+      tags: ["AWS APAC", "Solutions Architecture", "Cloud Design"]
     }
   ];
 
@@ -417,7 +448,7 @@ export default function CodingAchievements() {
                   : "text-zinc-400 hover:text-white"
               }`}
             >
-              Coding Platforms (5)
+              Coding Platforms ({platforms.filter((p) => p.type === "cp").length})
             </button>
             <button
               onClick={() => setActiveTab("cert")}
@@ -427,7 +458,7 @@ export default function CodingAchievements() {
                   : "text-zinc-400 hover:text-white"
               }`}
             >
-              Certifications & Contests (5)
+              Certifications & Contests ({platforms.filter((p) => p.type === "cert").length})
             </button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import Internship from "../components/Internship";
+import Leadership from "../components/Leadership";
 import Education from "../components/Education";
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, Clock, Award } from "lucide-react";
@@ -31,6 +32,7 @@ const ExperiencePage = () => {
       </div>
 
       <Internship />
+      <Leadership />
       <Education />
     </div>
   );

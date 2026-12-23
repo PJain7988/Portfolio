@@ -4,33 +4,34 @@ import { Briefcase, Calendar, Building2 } from 'lucide-react';
 
 const internships = [
   {
-    role: 'AI/ML Developer',
-    duration: 'June 2026 – July 2026',
+    role: 'AI/ML Developer Intern',
+    duration: 'Apr 2026 – Aug 2026',
     company: 'ThinkNEXT Technologies Pvt. Ltd., Mohali',
     details: [
-      'Developed ML predictive models using Python, Pandas, NumPy, and Scikit-learn.',
-      'Performed data preprocessing, feature engineering, and exploratory data analysis on real datasets.',
-      'Implemented classification, regression, and clustering algorithms to solve analytics problems.',
+      'Developed and evaluated classification, regression, and clustering models (Scikit-learn, Pandas, NumPy) on multiple real-world datasets.',
+      'Automated EDA and feature-engineering pipelines, standardizing preprocessing across projects.',
+      'Converted notebook prototypes into 3 practical ML solutions for real business problems.',
     ],
   },
   {
-    role: 'Full Stack Developer',
-    duration: 'June 2025 – August 2025',
+    role: 'Full Stack Developer Intern',
+    duration: 'May 2025 – Aug 2025',
     company: 'Coding Blocks (Geeta University, Panipat)',
     details: [
-      'Designed end-to-end full-stack web applications using the MERN stack (MongoDB, Express.js, React.js, Node.js).',
-      'Created responsive UIs and integrated RESTful APIs to ensure efficient data flow.',
+      'Designed REST API layers for 5 MERN applications, connecting React front ends to backend services and databases.',
+      'Implemented JWT/bcrypt authentication and role-based access control, reused across all projects.',
+      'Optimized 3 MongoDB schemas and query workflows to improve retrieval speed under concurrent reads and writes.',
       'Collaborated in Agile project sprints with Git version control.',
     ],
   },
   {
-    role: 'Data Structures & Algorithms Mentor',
-    duration: 'June 2024 – August 2024',
+    role: 'DSA Trainee & Mentor',
+    duration: 'Jun 2024 – Aug 2024',
     company: 'Coding Blocks (Geeta University, Panipat)',
     details: [
-      'Solved 1000+ DSA problems on LeetCode, mastering recursion, dynamic programming, backtracking, and greedy algorithms.',
-      'Participated in peer learning and mentoring sessions for core computer science concepts.',
-      'Improved problem-solving speed and accuracy through mock coding contests.',
+      'Solved 500+ problems in C++ covering recursion, DP, trees, and graphs, building the base for a 1551+ LeetCode contest rating.',
+      'Solved 1198+ DSA problems on LeetCode overall, mastering dynamic programming, backtracking, and greedy algorithms.',
+      'Participated in peer learning and mentoring sessions, improving speed and accuracy through mock coding contests.',
     ],
   },
   {

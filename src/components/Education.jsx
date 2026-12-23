@@ -5,9 +5,11 @@ import { GraduationCap, School, Award, ArrowRight } from 'lucide-react';
 const educationList = [
   {
     degree: 'B.Tech in Computer Science and Engineering',
-    duration: '2023 – 2027',
+    duration: 'Aug 2023 – May 2027',
     institution: 'Geeta University, Panipat',
     details: [
+      'CGPA: 8.5 / 10',
+      'Coursework: Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks, OOP, Machine Learning.',
       'Specializing in Full-Stack Web Engineering, Data Structures & Algorithms, and Artificial Intelligence.',
       'Active participant in coding hackathons, competitive programming, and technical clubs.',
     ],

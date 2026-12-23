@@ -30,10 +30,10 @@ const About = () => {
                 About <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Me</span>
               </h2>
               <p className="text-zinc-300 mb-6 text-lg leading-relaxed font-medium">
-                Hello! I'm <strong className="text-white">Priya Jain</strong>, a passionate Software Development Engineer (SDE) and Computer Science student at Geeta University, specializing in Full-Stack Web Engineering and Artificial Intelligence.
+                Hello! I'm <strong className="text-white">Priya Jain</strong>, a final-year B.Tech CSE student at Geeta University (Aug 2023 – May 2027, CGPA 8.5/10), specializing in Full-Stack Web Engineering and Artificial Intelligence.
               </p>
               <p className="text-zinc-400 mb-6 leading-relaxed text-base md:text-lg">
-                With a robust foundation in Data Structures and Algorithms, I thrive on solving complex computational problems and building scalable software solutions. Rated as Codeforces Specialist (1460 max, Jain_Priya), CodeChef 2★ (1479 max, priya_jain_01), and LeetCode (1723 max, Student_GU), I am driven to architect high-performance web applications and intelligent systems.
+                With two internships (ML, full-stack) and deployed projects in real-time systems, RAG, and secure multi-tier design, I thrive on solving complex computational problems. Rated as Codeforces Specialist (1460 max, Jain_Priya), CodeChef 2★ (1479 max, priya_jain_01), and LeetCode (1723 max, Student_GU). Available for a 6-month internship from April 2027.
               </p>
             </div>
 

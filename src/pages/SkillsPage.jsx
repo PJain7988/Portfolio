@@ -23,6 +23,10 @@ const skillCategories = [
       { imgSrc: '/images/nodejs.svg', label: 'Node.js', desc: 'Backend Event-Driven Runtime' },
       { imgSrc: '/images/expressjs.svg', label: 'Express.js', desc: 'RESTful Server Middleware' },
       { imgSrc: '/images/mongodb.svg', label: 'MongoDB', desc: 'NoSQL Document Store' },
+      { imgSrc: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', label: 'PostgreSQL', desc: 'Relational Database & Indexing' },
+      { imgSrc: '/images/cs-icon.svg', label: 'Vector DB', desc: 'Semantic Embeddings & RAG Retrieval' },
+      { imgSrc: '/images/cs-icon.svg', label: 'REST APIs & Socket.IO', desc: 'Real-Time & Multi-Tier Backends' },
+      { imgSrc: '/images/cs-icon.svg', label: 'JWT & OAuth', desc: 'Auth, bcrypt & Role-Based Access' },
       { imgSrc: '/images/tailwindcss.svg', label: 'Tailwind CSS', desc: 'Modern Utility Styling' },
       { imgSrc: '/images/html5.png', label: 'HTML5', desc: 'Semantic Structure & Accessibility' },
       { imgSrc: '/images/css3.svg', label: 'CSS3', desc: 'Flexbox, Grid & Animations' },
@@ -35,6 +39,8 @@ const skillCategories = [
     items: [
       { imgSrc: '/images/ai-icon.svg', label: 'Machine Learning', desc: 'Classification & Regression Models' },
       { imgSrc: '/images/ai-icon.svg', label: 'NLP', desc: 'Text Processing & Intent Parsing' },
+      { imgSrc: '/images/ai-icon.svg', label: 'RAG Systems', desc: 'Source-Grounded Cited Generation' },
+      { imgSrc: '/images/ai-icon.svg', label: 'Gemini & Google ADK', desc: 'Multi-Agent AI Workflows' },
       { imgSrc: '/images/ai-icon.svg', label: 'Computer Vision', desc: 'Image Feature Extraction' },
       { imgSrc: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg', label: 'NumPy', desc: 'Matrix Operations' },
       { imgSrc: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg', label: 'Pandas', desc: 'Data Wrangling' },
@@ -46,6 +52,7 @@ const skillCategories = [
     icon: <Database className="text-amber-400" size={20} />,
     items: [
       { imgSrc: '/images/dsa.png', label: 'Data Structures & Algorithms', desc: '1198+ LeetCode Problems Solved' },
+      { imgSrc: '/images/cs-icon.svg', label: 'Complexity Analysis', desc: 'Time & Space Optimization' },
       { imgSrc: '/images/cs-icon.svg', label: 'OOPs', desc: 'Inheritance, Polymorphism & Abstraction' },
       { imgSrc: '/images/cs-icon.svg', label: 'Operating Systems', desc: 'Process Control & Memory Sync' },
       { imgSrc: '/images/cs-icon.svg', label: 'DBMS', desc: 'Relational Schemas & Normalization' },

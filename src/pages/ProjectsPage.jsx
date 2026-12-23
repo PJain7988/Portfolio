@@ -18,19 +18,19 @@ const projects = [
     category: "fullstack",
     imgSrc: '/images/kimi-chat.png',
     title: 'KimiChat - Real-Time Chat App',
-    tags: ['React', 'NodeJS', 'Socket.io', 'TailwindCSS'],
+    tags: ['MERN', 'Socket.IO', 'OAuth', 'JWT', 'TailwindCSS'],
     projectLink: 'https://kimi-chat-app.vercel.app/',
     githubLink: 'https://github.com/PJain7988/KimiChat_App',
-    description: 'Instant messaging app with real-time room communication and online presence.'
+    description: 'Engineered a real-time social platform with 5+ features (messaging, AI chat, media sharing) for 100+ concurrent connections, secured with Google OAuth, JWT, bcrypt, and RBAC.'
   },
   {
     category: "fullstack",
     imgSrc: '/images/career-karma.png',
     title: 'CareerKarma - Modern Job Portal',
-    tags: ['MERN Stack', 'Redux', 'TailwindCSS', 'REST API'],
+    tags: ['MERN Stack', 'NLP', 'Redux', 'REST API'],
     projectLink: 'https://career-karma-job-portal.vercel.app/',
     githubLink: 'https://github.com/PJain7988/CareerKarma_Job_Portal',
-    description: 'Full-stack platform connecting recruiters and job seekers with application tracking.'
+    description: 'Built an AI job portal with an NLP matching engine and Career/HR chatbots (+30% relevance), plus an AI resume analyzer reaching 80% adoption from 25+ students\' feedback.'
   },
   {
     category: "ecommerce",
